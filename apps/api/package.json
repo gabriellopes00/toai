@@ -1,0 +1,22 @@
+{
+  "name": "@workstream/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node --enable-source-maps dist/main.js"
+  },
+  "dependencies": {
+    "@fastify/static": "^8.3.0",
+    "@workstream/contracts": "0.1.0",
+    "fastify": "^5.6.0",
+    "kysely": "^0.28.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "tsx": "^4.20.0"
+  }
+}

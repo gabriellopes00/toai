@@ -1,0 +1,19 @@
+{
+  "name": "workstream",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "npm run build -w @workstream/contracts && concurrently --kill-others-on-fail --names api,web \"npm run dev -w @workstream/api\" \"npm run dev -w @workstream/web\"",
+    "build": "npm run build -w @workstream/contracts && npm run build -w @workstream/api && npm run build -w @workstream/web",
+    "typecheck": "npm run build -w @workstream/contracts && npm run typecheck -w @workstream/api && npm run typecheck -w @workstream/web",
+    "start": "npm run start -w @workstream/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "~5.9.3"
+  }
+}
