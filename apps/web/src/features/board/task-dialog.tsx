@@ -3,7 +3,7 @@ import { useId, useState, type FormEvent } from "react";
 import { labels, limits, priorities, type Column, type Task, type TaskInput } from "@workstream/contracts";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Checkbox, Input, Select, Textarea } from "@/components/ui/form-controls";
+import { Checkbox, Input, SelectField, Textarea } from "@/components/ui/form-controls";
 import { api } from "@/lib/api";
 import { completionCount, formatDate, priorityName, taskCode } from "./board-model";
 import type { RunChange } from "./use-board";
@@ -81,22 +81,19 @@ export function TaskDialog({ task, columnId, columns, assignees, busy, onClose, 
                 onChange={(event) => field("title", event.target.value)} />
             </label>
             <div className="form-grid">
-              <label className="field-label">Column
-                <Select value={values.columnId} onChange={(event) => field("columnId", Number(event.target.value))}>
-                  {columns.map((column) => <option key={column.id} value={column.id}>{column.name}</option>)}
-                </Select>
-              </label>
-              <label className="field-label">Label
-                <Select value={values.label ?? ""} onChange={(event) => field("label", (event.target.value || null) as TaskInput["label"])}>
-                  <option value="">No label</option>
-                  {labels.map((label) => <option key={label}>{label}</option>)}
-                </Select>
-              </label>
-              <label className="field-label">Priority
-                <Select value={values.priority} onChange={(event) => field("priority", event.target.value as TaskInput["priority"])}>
-                  {priorities.map((priority) => <option value={priority} key={priority}>{priorityName[priority]}</option>)}
-                </Select>
-              </label>
+              <SelectField label="Column" value={values.columnId}
+                onChange={(event) => field("columnId", Number(event.target.value))}>
+                {columns.map((column) => <option key={column.id} value={column.id}>{column.name}</option>)}
+              </SelectField>
+              <SelectField label="Label" value={values.label ?? ""}
+                onChange={(event) => field("label", (event.target.value || null) as TaskInput["label"])}>
+                <option value="">No label</option>
+                {labels.map((label) => <option key={label}>{label}</option>)}
+              </SelectField>
+              <SelectField label="Priority" value={values.priority}
+                onChange={(event) => field("priority", event.target.value as TaskInput["priority"])}>
+                {priorities.map((priority) => <option value={priority} key={priority}>{priorityName[priority]}</option>)}
+              </SelectField>
               <label className="field-label">Assignee
                 <Input list={assigneesId} maxLength={limits.assignee} placeholder="Unassigned" value={values.assignee}
                   onChange={(event) => field("assignee", event.target.value)} />

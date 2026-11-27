@@ -1,6 +1,6 @@
 import { Check, ChevronDown } from "lucide-react";
 import { Checkbox as CheckboxPrimitive } from "radix-ui";
-import type { ComponentProps } from "react";
+import { useId, type ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
@@ -11,12 +11,17 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
   return <textarea data-slot="textarea" className={cn("ui-field ui-textarea", className)} {...props} />;
 }
 
-export function Select({ className, children, ...props }: ComponentProps<"select">) {
+export function SelectField({ label, className, children, ...props }: ComponentProps<"select"> & { label: string }) {
+  const id = useId();
+
   return (
-    <div className="ui-select">
-      <select data-slot="native-select" className={cn("ui-field", className)} {...props}>{children}</select>
-      <ChevronDown aria-hidden="true" size={16} />
-    </div>
+    <label className="field-label">
+      <span id={id}>{label}</span>
+      <span className="ui-select">
+        <select data-slot="native-select" aria-labelledby={id} className={cn("ui-field", className)} {...props}>{children}</select>
+        <ChevronDown aria-hidden="true" size={16} />
+      </span>
+    </label>
   );
 }
 

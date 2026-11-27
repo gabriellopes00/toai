@@ -1,7 +1,7 @@
 import { Filter, Plus, Search, X } from "lucide-react";
 import { labels, priorities } from "@workstream/contracts";
 import { Button } from "@/components/ui/button";
-import { Checkbox, Input, Select } from "@/components/ui/form-controls";
+import { Checkbox, Input, SelectField } from "@/components/ui/form-controls";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { countFilters, emptyFilters, priorityName, type Filters } from "./board-model";
 
@@ -41,24 +41,21 @@ export function BoardToolbar({ query, setQuery, filters, setFilters, assignees, 
               <h3>Filter tasks</h3>
               <Button variant="ghost" size="sm" onClick={() => setFilters(emptyFilters)} disabled={!count}>Clear</Button>
             </div>
-            <label className="field-label">Label
-              <Select value={filters.label} onChange={(event) => setFilters({ ...filters, label: event.target.value as Filters["label"] })}>
-                <option value="">Any label</option>
-                {labels.map((label) => <option key={label}>{label}</option>)}
-              </Select>
-            </label>
-            <label className="field-label">Priority
-              <Select value={filters.priority} onChange={(event) => setFilters({ ...filters, priority: event.target.value as Filters["priority"] })}>
-                <option value="">Any priority</option>
-                {priorities.map((priority) => <option key={priority} value={priority}>{priorityName[priority]}</option>)}
-              </Select>
-            </label>
-            <label className="field-label">Assignee
-              <Select value={filters.assignee} onChange={(event) => setFilters({ ...filters, assignee: event.target.value })}>
-                <option value="">Anyone</option>
-                {assignees.map((assignee) => <option key={assignee}>{assignee}</option>)}
-              </Select>
-            </label>
+            <SelectField label="Label" value={filters.label}
+              onChange={(event) => setFilters({ ...filters, label: event.target.value as Filters["label"] })}>
+              <option value="">Any label</option>
+              {labels.map((label) => <option key={label}>{label}</option>)}
+            </SelectField>
+            <SelectField label="Priority" value={filters.priority}
+              onChange={(event) => setFilters({ ...filters, priority: event.target.value as Filters["priority"] })}>
+              <option value="">Any priority</option>
+              {priorities.map((priority) => <option key={priority} value={priority}>{priorityName[priority]}</option>)}
+            </SelectField>
+            <SelectField label="Assignee" value={filters.assignee}
+              onChange={(event) => setFilters({ ...filters, assignee: event.target.value })}>
+              <option value="">Anyone</option>
+              {assignees.map((assignee) => <option key={assignee}>{assignee}</option>)}
+            </SelectField>
             <label className="check-label">
               <Checkbox checked={filters.overdue} onCheckedChange={(checked) => setFilters({ ...filters, overdue: checked === true })} />
               Overdue only

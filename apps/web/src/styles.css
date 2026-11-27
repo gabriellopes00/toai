@@ -85,7 +85,7 @@ a { color: inherit; text-decoration: none; }
 
 .main-content { margin-left: var(--sidebar-width); padding: 2.05rem clamp(1.25rem, 2.55vw, 2.75rem) 2.25rem; min-width: 0; }
 .main-content:focus { outline: none; }
-.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
 .page-heading h1 { font-size: clamp(1.95rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; margin: 0 0 .45rem; }
 .page-heading p { margin: 0; color: var(--secondary); font-size: .9375rem; line-height: 1.5; }
 .page-heading .new-task { min-width: 7.9rem; }
@@ -146,7 +146,7 @@ a { color: inherit; text-decoration: none; }
 .ui-menu-item[data-disabled] { color: #858991; }
 .ui-menu-separator { height: 1px; background: var(--border); margin: .2rem 0; }
 
-.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 0 0 1.8rem; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin: 0 0 1.6rem; }
 .metric { background: var(--surface); border: 1px solid var(--border); min-height: 5.65rem; padding: .8rem 1.05rem; position: relative; }
 .metric dt { color: var(--secondary); font-size: .875rem; padding-right: 1.75rem; }
 .metric dd { margin: .15rem 0 0; font-size: 1.8rem; font-weight: 600; line-height: 1.2; letter-spacing: -.04em; }
@@ -201,7 +201,7 @@ a { color: inherit; text-decoration: none; }
   min-height: 8.85rem;
   display: flex;
   flex-direction: column;
-  padding: .65rem .65rem .6rem;
+  padding: .55rem .65rem .5rem;
   background: var(--surface);
   border: 1px solid #dfe3ea;
   box-shadow: 0 1px 1px #1b294207;
@@ -213,10 +213,10 @@ a { color: inherit; text-decoration: none; }
 .task-card-over { box-shadow: 0 0 0 2px #0f62fe inset; }
 .task-card-dragging { opacity: .32; }
 .task-card-preview { cursor: grabbing; box-shadow: 0 10px 22px #192a4733; border-color: var(--blue); }
-.task-top { display: flex; align-items: center; justify-content: space-between; gap: .25rem; min-height: 1.4rem; margin: -.12rem -.25rem .35rem 0; }
+.task-top { display: flex; align-items: center; justify-content: space-between; gap: .25rem; min-height: 1.4rem; margin: -.12rem -.25rem .28rem 0; }
 .task-code { color: #626a77; font: .75rem/1.3 var(--mono); }
 .task-menu-button { width: 1.5rem; height: 1.5rem; }
-.task-tags { display: flex; align-items: center; flex-wrap: wrap; gap: .28rem .42rem; margin-bottom: .42rem; }
+.task-tags { display: flex; align-items: center; flex-wrap: wrap; gap: .28rem .42rem; margin-bottom: .35rem; }
 .label-tag { display: inline-flex; max-width: 100%; padding: .15rem .4rem; background: #eff0f2; font-size: .75rem; line-height: 1.2; font-weight: 500; }
 .label-design { background: #eee6ff; color: #5c25a4; }
 .label-engineering { background: #e0ebff; color: #0043ad; }
@@ -229,7 +229,7 @@ a { color: inherit; text-decoration: none; }
 .task-title { display: block; background: none; border: 0; padding: 0; color: var(--text); text-align: left; font-size: .94rem; line-height: 1.32; font-weight: 600; overflow-wrap: anywhere; }
 button.task-title:hover { color: #0043ce; text-decoration: underline; text-underline-offset: .16rem; }
 .blocked-tag { display: inline-flex; gap: .25rem; align-items: center; margin-top: .35rem; width: fit-content; background: #fff0f1; padding: .15rem .35rem; color: #a51e2a; font-size: .75rem; }
-.task-footer { display: flex; gap: .25rem; justify-content: space-between; align-items: center; padding-top: .55rem; margin-top: auto; min-height: 1.9rem; }
+.task-footer { display: flex; gap: .25rem; justify-content: space-between; align-items: center; padding-top: .45rem; margin-top: auto; min-height: 1.9rem; }
 .task-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .22rem .55rem; font-size: .75rem; color: #515966; }
 .task-meta > span { display: inline-flex; align-items: center; gap: .28rem; white-space: nowrap; }
 .task-meta .overdue { color: #b81929; }
