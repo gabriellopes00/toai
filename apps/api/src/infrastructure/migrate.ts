@@ -3,6 +3,7 @@ import type { Database } from "./database.js";
 import { seedDemo } from "./demo-data.js";
 
 export async function migrate(db: Kysely<Database>, demo: boolean) {
+  let seededDemo = false;
   const migrator = new Migrator({
     db,
     provider: {
@@ -11,7 +12,24 @@ export async function migrate(db: Kysely<Database>, demo: boolean) {
           "001_board": {
             async up(migration: Kysely<Database>) {
               await createBoard(migration);
-              if (demo) await seedDemo(migration);
+              if (demo) {
+                await seedDemo(migration);
+                seededDemo = true;
+              }
+            },
+          },
+          "002_task_column_entry": {
+            async up(migration: Kysely<Database>) {
+              await migration.schema.alterTable("task").addColumn("columnEnteredAt", "text").execute();
+
+              // The previous release already tracked entry into the completed column.
+              await migration.updateTable("task").set(({ ref }) => ({ columnEnteredAt: ref("completedAt") }))
+                .where("completedAt", "is not", null).execute();
+
+              if (seededDemo) {
+                await migration.updateTable("task").set(({ ref }) => ({ columnEnteredAt: ref("createdAt") }))
+                  .where("columnEnteredAt", "is", null).execute();
+              }
             },
           },
         };

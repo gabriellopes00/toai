@@ -1,4 +1,4 @@
-import type { Board, MoveTaskInput, TaskInput } from "@workstream/contracts";
+import type { Board, ChatReply, ChatRequest, MoveTaskInput, ProposalDecision, ProposalResult, TaskInput } from "@workstream/contracts";
 
 async function request<T>(path: string, method = "GET", body?: unknown): Promise<T> {
   let response: Response;
@@ -37,4 +37,7 @@ export const api = {
   deleteChecklistItem: (id: number, itemId: number) =>
     request<void>(`/tasks/${id}/checklist/${itemId}`, "DELETE"),
   addComment: (id: number, text: string) => request<void>(`/tasks/${id}/comments`, "POST", { text }),
+  chat: (input: ChatRequest) => request<ChatReply>("/assistant/chat", "POST", input),
+  decideProposal: (id: string, decision: ProposalDecision) =>
+    request<ProposalResult>(`/assistant/proposals/${id}`, "POST", { decision }),
 };

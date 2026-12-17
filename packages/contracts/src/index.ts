@@ -48,6 +48,7 @@ export interface Task extends TaskInput {
   id: number;
   position: number;
   createdAt: string;
+  columnEnteredAt: string | null;
   completedAt: string | null;
   archivedAt: string | null;
   checklist: ChecklistItem[];
@@ -64,3 +65,5 @@ export interface MoveTaskInput {
   anchorTaskId?: number;
   side?: "before" | "after";
 }
+
+export * from "./assistant.js";

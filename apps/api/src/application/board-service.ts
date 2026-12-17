@@ -1,6 +1,14 @@
-import type { MoveTaskInput, TaskInput } from "@workstream/contracts";
+import type { Column, MoveTaskInput, TaskInput } from "@workstream/contracts";
 import { BoardError, completionDate, normalizeTask, requiredText } from "../domain/board.js";
-import type { BoardSession, BoardStore } from "./board-store.js";
+import type { BoardSession, BoardStore, TaskRecord } from "./board-store.js";
+
+export type ExpectedColumn = Pick<Column, "id" | "name">;
+export type ExpectedTask = Pick<TaskRecord, keyof TaskInput | "columnEnteredAt" | "archivedAt">;
+
+export interface TaskChangeGuard {
+  task: ExpectedTask;
+  column: ExpectedColumn;
+}
 
 export class BoardService {
   constructor(
@@ -12,34 +20,38 @@ export class BoardService {
     return this.store.transaction((session) => session.getBoard());
   }
 
-  createTask(input: TaskInput) {
+  createTask(input: TaskInput, expectedColumn?: ExpectedColumn) {
     return this.store.transaction(async (session) => {
       const values = normalizeTask(input);
-      const column = await this.getColumn(session, values.columnId);
+      const column = await this.getColumn(session, values.columnId, expectedColumn);
       const ids = await session.listActiveTaskIds(column.id);
       const createdAt = this.now();
       return session.insertTask({
         ...values,
         position: ids.length,
         createdAt,
+        columnEnteredAt: createdAt,
         completedAt: completionDate(column.kind, null, () => createdAt),
         archivedAt: null,
       });
     });
   }
 
-  updateTask(id: number, input: TaskInput) {
+  updateTask(id: number, input: TaskInput, guard?: TaskChangeGuard, destination?: ExpectedColumn) {
     return this.store.transaction(async (session) => {
-      const task = await this.getActiveTask(session, id);
+      const task = guard ? await this.getGuardedTask(session, id, guard) : await this.getActiveTask(session, id);
       const values = normalizeTask(input);
-      const column = await this.getColumn(session, values.columnId);
+      const column = await this.getColumn(session, values.columnId, destination);
+      const moved = task.columnId !== column.id;
+      const changedAt = this.now();
 
-      if (task.columnId !== column.id) {
+      if (moved) {
         await this.placeTask(session, task.id, task.columnId, { columnId: column.id });
       }
       await session.updateTask(id, {
         ...values,
-        completedAt: completionDate(column.kind, task.completedAt, this.now),
+        columnEnteredAt: moved ? changedAt : task.columnEnteredAt,
+        completedAt: completionDate(column.kind, task.completedAt, () => changedAt),
       });
     });
   }
@@ -50,16 +62,18 @@ export class BoardService {
       const column = await this.getColumn(session, input.columnId);
       await this.placeTask(session, id, task.columnId, input);
       if (task.columnId !== column.id) {
+        const movedAt = this.now();
         await session.updateTask(id, {
-          completedAt: completionDate(column.kind, task.completedAt, this.now),
+          columnEnteredAt: movedAt,
+          completedAt: completionDate(column.kind, task.completedAt, () => movedAt),
         });
       }
     });
   }
 
-  setArchived(id: number, archived: boolean) {
+  setArchived(id: number, archived: boolean, guard?: TaskChangeGuard) {
     return this.store.transaction(async (session) => {
-      const task = await this.getTask(session, id);
+      const task = guard ? await this.getGuardedTask(session, id, guard) : await this.getTask(session, id);
       if (Boolean(task.archivedAt) === archived) return;
 
       if (archived) {
@@ -159,8 +173,11 @@ export class BoardService {
     });
   }
 
-  private async getColumn(session: BoardSession, id: number) {
+  private async getColumn(session: BoardSession, id: number, expected?: ExpectedColumn) {
     const column = await session.findColumn(id);
+    if (expected && (column?.id !== expected.id || column.name !== expected.name)) {
+      throw new BoardError("A column changed after this proposal. Ask the assistant for a new proposal.", 409);
+    }
     if (!column) throw new BoardError("Column not found.", 404);
     return column;
   }
@@ -174,6 +191,16 @@ export class BoardService {
   private async getActiveTask(session: BoardSession, id: number) {
     const task = await this.getTask(session, id);
     if (task.archivedAt) throw new BoardError("Restore the task before editing it.", 409);
+    return task;
+  }
+
+  private async getGuardedTask(session: BoardSession, id: number, guard: TaskChangeGuard) {
+    const task = await session.findTask(id);
+    const fields = Object.keys(guard.task) as (keyof ExpectedTask)[];
+    if (!task || fields.some((field) => task[field] !== guard.task[field])) {
+      throw new BoardError("The task changed after this proposal. Ask the assistant for a new proposal.", 409);
+    }
+    await this.getColumn(session, task.columnId, guard.column);
     return task;
   }
 

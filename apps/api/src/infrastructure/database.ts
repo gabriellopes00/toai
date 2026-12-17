@@ -13,7 +13,11 @@ import type { TaskRecord } from "../application/board-store.js";
 
 export interface Database {
   column: Omit<Column, "id"> & { id: Generated<number> };
-  task: Omit<TaskRecord, "id" | "blocked"> & { id: Generated<number>; blocked: number };
+  task: Omit<TaskRecord, "id" | "blocked" | "columnEnteredAt"> & {
+    id: Generated<number>;
+    blocked: number;
+    columnEnteredAt: Generated<string | null>;
+  };
   checklistItem: Omit<ChecklistItem, "id" | "done"> & {
     id: Generated<number>;
     taskId: number;

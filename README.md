@@ -27,6 +27,14 @@ npm start
 - Use **Search tasks** and **Filters** to find work. Each column's menu lets you rename it, change its position, or delete it once it is empty. **Done** is the completion column.
 - **Overview** summarizes the active board. **Archive** lets you restore tasks to their original column or delete them permanently.
 
+## Board assistant
+
+Set `OPENAI_API_KEY` in the repository-root `.env` file and restart the app. Use **Ask AI** to ask what is overdue, check when a task entered its current column, or request a change such as “Move WK-101 to In progress.”
+
+The assistant can propose creating, moving, editing, archiving, and restoring tasks. Each proposal shows the affected task and fields. Click **Apply** to save that proposal or **Discard** to dismiss it. Proposals expire after 15 minutes or when the server restarts. Tasks that predate column-entry tracking may have an unknown entry date.
+
+The server sends chat messages and board summaries to the OpenAI Responses API to generate replies. A read-only tool can fetch task descriptions, checklists, and recent comments when a question needs them. The conversation stays in the current browser tab until reload.
+
 ## Configuration
 
 Pass settings as environment variables when starting the app.
@@ -38,6 +46,8 @@ Pass settings as environment variables when starting the app.
 | `API_PORT` | `3001` | Fastify port and the development proxy's default target port. |
 | `API_HOST` | `127.0.0.1` | Fastify listening address. |
 | `API_ORIGIN` | `http://127.0.0.1:${API_PORT}` | Override Vite's API proxy target if you run the API separately. |
+| `OPENAI_API_KEY` | | Server-side API key for the board assistant. |
+| `OPENAI_MODEL` | `gpt-5.4-mini` | Override the assistant with an accessible OpenAI model that supports the Responses API, function calling, and Structured Outputs. |
 
 For example, this starts an empty board in a separate database.
 

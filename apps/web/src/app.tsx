@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Shell, type View } from "@/components/shell";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
+import { AssistantChat } from "@/features/assistant/assistant-chat";
 import { ColumnDialog, ConfirmDialog } from "@/features/board/board-dialogs";
 import { BoardMetrics } from "@/features/board/board-header";
 import { BoardView } from "@/features/board/board-view";
@@ -125,6 +126,9 @@ export function App() {
           label="Delete task" busy={busy} onClose={onClose}
           onConfirm={() => runChange(() => api.deleteTask(editor.id), "Task deleted.")} />
       )}
+
+      <AssistantChat hidden={!board || Boolean(editor)} busy={busy}
+        applyProposal={(id) => runChange(() => api.decideProposal(id, "apply"))} />
 
       {notice && (
         <div className={`toast${notice.error ? " toast-error" : ""}`} role={notice.error ? "alert" : "status"}>
